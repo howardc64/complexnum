@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Complex numbers: two jobs they do better</title>
+<meta name="claude:search" content="Interactive math lesson in two chapters. Rotation compares x,y matrices with complex multiplication, plus shear and stretch where matrices win. Equations shows quadratic roots leaving the real line, n roots always existing, and a winding-number picture of the Fundamental Theorem of Algebra. Resembles a visual linear algebra and complex analysis course.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#16243a;--mut:#5b6b82;--grid:#dde4ec;--ghost:#8996a8;--teal:#0b7a75;--vio:#7a3ec7;--line:#cfd8e3;--win:#e6f4ea;--amb:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#17212f;--ink:#e6edf5;--mut:#94a3b8;--grid:#263446;--ghost:#6b7a90;--teal:#3fd0c4;--vio:#b794f4;--line:#2b394c;--win:#16301f;--amb:#f5b25c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--card:#17212f;--ink:#e6edf5;--mut:#94a3b8;--grid:#263446;--ghost:#6b7a90;--teal:#3fd0c4;--vio:#b794f4;--line:#2b394c;--win:#16301f;--amb:#f5b25c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 14px 40px}
+h1{font:600 clamp(26px,5vw,38px)/1.15 Georgia,serif;margin:0 0 6px}.ct{font:600 26px Georgia,serif;margin:18px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:64ch}.tabs,.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.row{margin:0}
+button{font:inherit;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;min-height:44px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.hide{display:none!important}#chaps button{font-weight:600}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:0 0 10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:14px}summary{cursor:pointer;font-weight:600}
+dl{margin:8px 0 2px}dt{font:italic 600 16px Georgia,serif;float:left;clear:left;width:120px}dd{margin:0 0 6px 130px;color:var(--mut)}
+.cap{font:12px system-ui;color:var(--mut);margin-top:8px}
+#chA .tabs button{min-height:44px}
+#chA .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+#chA .ctl label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+#chA .ctl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#chA .ctl input[type=range]{width:100%;height:32px;margin:0}
+#chA .ctl .quick{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+#chA .ctl .quick button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;cursor:pointer;min-height:36px}
+#chA .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+#chA .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+#chA .panel h2{font:600 18px Georgia,serif;margin:0 0 8px}
+#chA .xy{--acc:var(--teal)}
+#chA .cx{--acc:var(--vio)}
+#chA .panel h2{color:var(--acc)}
+#chA svg{width:100%;height:auto;display:block;touch-action:none;max-width:460px;margin:0 auto}
+#chA .g{stroke:var(--grid);stroke-width:1}
+#chA .ax{stroke:var(--mut);stroke-width:1.4}
+#chA .tk{fill:var(--mut);font:10px system-ui}
+#chA .ghost{stroke:var(--ghost);fill:none;stroke-dasharray:4 4;stroke-width:1.6}
+#chA .sq{fill:var(--acc);fill-opacity:.15;stroke:var(--acc);stroke-width:1.5}
+#chA .acc{stroke:var(--acc);stroke-width:3}
+#chA .accf{fill:var(--acc)}
+#chA .gf{fill:var(--ghost)}
+#chA .lb{font:italic 14px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+#chA .h{fill:var(--card);stroke:var(--acc);stroke-width:3;cursor:grab}
+#chA .hit{fill:transparent;cursor:grab}
+#chA .math{font:18px/1.5 "Latin Modern Roman","STIX Two Text",Cambria,Georgia,serif;margin-top:10px;border-top:1px solid var(--line);padding-top:10px;overflow-x:auto}
+#chA .eq{margin:8px 0;white-space:nowrap;display:flex;align-items:center;gap:6px}
+#chA .eq.s{font-size:16px;color:var(--mut)}
+#chA .mx{display:inline-block;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;padding:2px 6px}
+#chA .mx .m{display:grid;gap:0 12px;text-align:center}
+#chA .ov{text-decoration:overline}
+#chA .verdict{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--win);border-radius:10px;padding:14px 16px}
+#chA .verdict h3{font:600 20px Georgia,serif;margin:0 0 6px}
+#chA .verdict ul{margin:0;padding-left:20px}
+#chA .verdict li{margin:4px 0}
+#chA .verdict.xywin{border-left-color:var(--teal)}
+#chA .verdict.cxwin{border-left-color:var(--vio)}
+#chA code{font:italic 1em Georgia,serif}
+#chB .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;align-items:end}
+#chB .ctl label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+#chB .ctl b{color:var(--ink);font-variant-numeric:tabular-nums}
+#chB .ctl input{width:100%;height:32px;margin:0}
+#chB .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+#chB .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+#chB .xy{--acc:var(--teal)}
+#chB .cx{--acc:var(--vio)}
+#chB .panel h2{font:600 17px Georgia,serif;margin:0 0 8px;color:var(--acc)}
+#chB svg{width:100%;height:auto;display:block;touch-action:none;max-width:460px;margin:0 auto}
+#chB .g{stroke:var(--grid)}
+#chB .ax{stroke:var(--mut);stroke-width:1.4}
+#chB .tk{fill:var(--mut);font:10px system-ui}
+#chB .ghost{stroke:var(--ghost);fill:none;stroke-dasharray:4 4;stroke-width:1.5}
+#chB .curve{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linejoin:round}
+#chB .rt{fill:var(--acc);stroke:var(--card);stroke-width:2}
+#chB .rt.in{fill:var(--amb)}
+#chB .rtm{fill:none;stroke:var(--acc);stroke-width:2}
+#chB .circ{fill:var(--amb);fill-opacity:.1;stroke:var(--amb);stroke-width:2}
+#chB .lb{font:italic 13px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+#chB .h{fill:var(--card);stroke:var(--acc);stroke-width:3;cursor:grab}
+#chB .hit{fill:transparent;cursor:grab}
+#chB .math{font:18px/1.5 "Latin Modern Roman","STIX Two Text",Cambria,Georgia,serif;margin-top:10px;border-top:1px solid var(--line);padding-top:8px;overflow-x:auto}
+#chB .eq{margin:6px 0;white-space:nowrap}
+#chB .eq.s{font-size:16px;color:var(--mut)}
+#chB .note{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--vio);border-radius:10px;padding:12px 16px}
+#chB .note h3{font:600 19px Georgia,serif;margin:0 0 4px}
+#chB .note p{margin:4px 0}
+#chB .ov{text-decoration:overline}
+</style></head><body><main>
+<h1>Complex numbers: two jobs they do better</h1>
+<p class="sub">A complex number is a point on a plane. Multiplying by one rotates a point, and using them guarantees that every polynomial has all its roots. Drag the dots and see both.</p>
+<p class="leg"><span><i style="background:var(--teal)"></i>Left view: real numbers or matrices</span><span><i style="background:var(--vio)"></i>Right view: complex numbers</span></p>
+<details><summary>Key words</summary><dl>
+<dt>z = x + yi</dt><dd>A point on the plane. x is how far right, y is how far up.</dd>
+<dt>z̄ (mirror image)</dt><dd>The point flipped across the real axis: x − yi.</dd>
+<dt>Im(z)</dt><dd>The height y of the point.</dd>
+<dt>θ, φ</dt><dd>Angles. θ is how far we rotate; φ is where the vector points to start.</dd>
+<dt>Discriminant D</dt><dd>b² − 4c. Negative means no real roots.</dd>
+<dt>Winding number</dt><dd>How many times a closed path circles the origin.</dd></dl></details>
+<div class="tabs" id="chaps" role="group" aria-label="Chapter"><button data-c="rotation" aria-pressed="true">1 · Rotation</button><button data-c="equations" aria-pressed="false">2 · Equations</button></div>
+<section id="chA"><h2 class="ct">Rotation</h2><p class="sub">The same vector drawn two ways. Drag the dot and compare the two sets of equations.</p>
+
+
+
+<div class="tabs" id="tabsA" role="group" aria-label="Transformation">
+<button data-m="rot" aria-pressed="true">Rotate</button>
+<button data-m="shear" aria-pressed="false">Shear</button>
+<button data-m="str" aria-pressed="false">Uneven stretch</button>
+</div>
+
+<div class="ctl">
+<label data-for="rot">Angle θ <b id="vth"></b></label><input data-for="rot" type="range" id="th" min="-180" max="180" step="1" aria-label="Angle">
+<label data-for="shear">Shear k <b id="vk"></b></label><input data-for="shear" type="range" id="k" min="-2" max="2" step="0.05" aria-label="Shear k">
+<label data-for="str">Stretch along x: sₓ <b id="vsx"></b></label><input data-for="str" type="range" id="sx" min="0.2" max="2.5" step="0.05" aria-label="Stretch x">
+<label data-for="str">Stretch along y: s_y <b id="vsy"></b></label><input data-for="str" type="range" id="sy" min="0.2" max="2.5" step="0.05" aria-label="Stretch y">
+<div><label>Vector x <b id="vx"></b></label><input type="range" id="x" min="-4.5" max="4.5" step="0.1" aria-label="Vector x"></div>
+<div><label>Vector y <b id="vy"></b></label><input type="range" id="y" min="-4.5" max="4.5" step="0.1" aria-label="Vector y"></div>
+<div class="quick" data-for="rot"><button data-a="30">30°</button><button data-a="90">90°</button><button data-a="180">180°</button><button data-a="-90">−90°</button></div>
+</div>
+
+<div class="panels">
+<section class="panel xy"><h2>Matrix view: (x, y)</h2><svg id="gxy" viewBox="0 0 400 400" role="img" aria-label="Cartesian graph"></svg><div class="math" id="mxy"></div></section>
+<section class="panel cx"><h2>Complex view: x + yi</h2><svg id="gcx" viewBox="0 0 400 400" role="img" aria-label="Complex plane graph"></svg><div class="math" id="mcx"></div></section>
+</div>
+
+<div class="verdict" id="verdict"></div>
+</section>
+<section id="chB" class="hide"><h2 class="ct">Equations</h2><p class="sub">Chapter 1 showed that multiplying by e<sup>iθ</sup> rotates a point. The same numbers do a second job: a real graph can run out of crossings, but the complex plane never runs out of roots.</p>
+
+
+<div class="tabs" id="tabsB" role="group" aria-label="Scene">
+<button data-t="0" aria-pressed="true">Roots that vanish</button>
+<button data-t="1" aria-pressed="false">Always n roots</button>
+<button data-t="2" aria-pressed="false">Why a root must exist</button>
+</div>
+<div class="ctl">
+<div data-t="0"><label>Slope term b <b id="vb"></b></label><input type="range" id="b" min="-4" max="4" step="0.1" aria-label="b"></div>
+<div data-t="0"><label>Constant c <b id="vc"></b></label><input type="range" id="c" min="-4" max="6" step="0.1" aria-label="c"></div>
+<div data-t="1 2"><label>Degree n <b id="vn"></b></label><div class="row" id="deg"></div></div>
+<div data-t="2"><label>Circle radius R <b id="vR"></b></label><input type="range" id="R" min="0" max="5" step="0.02" aria-label="Radius R"></div>
+<div data-t="2"><button id="play">Shrink the circle</button></div>
+</div>
+<div class="panels">
+<section class="panel xy"><h2 id="tl"></h2><svg id="gL" viewBox="0 0 400 400" role="img" aria-label="Left graph"></svg><div class="math" id="mL"></div></section>
+<section class="panel cx"><h2 id="tr"></h2><svg id="gR" viewBox="0 0 400 400" role="img" aria-label="Right graph"></svg><div class="math" id="mR"></div></section>
+</div>
+<div class="note" id="note"></div>
+</section>
+</main><script>(function(){var CX=['Formula','With your numbers','Written out'],CC=['Formula','With your numbers','Result','In polar form'];
+
+var S={mode:'rot',x:3,y:1.5,th:40,k:0.6,sx:1.6,sy:0.6};
+var $=function(i){return document.getElementById(i)};
+function f(n){var t=Number(n.toFixed(2));if(t===0)t=0;return (t<0?'−':'')+Math.abs(t)}
+function cp(a,b){return f(a)+' '+(Math.round(b*100)<0?'−':'+')+' '+f(Math.abs(b))+'<i>i</i>'}
+function mx(r){var c=r[0].length;return '<span class="mx"><span class="m" style="grid-template-columns:repeat('+c+',auto)">'+r.map(function(x){return x.map(function(y){return '<span>'+y+'</span>'}).join('')}).join('')+'</span></span>'}
+function col(a,b){return mx([[a],[b]])}
+function T(p,q){var r=S.th*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+ if(S.mode==='rot')return[p*c-q*s,p*s+q*c];
+ if(S.mode==='shear')return[p+S.k*q,q];
+ return[S.sx*p,S.sy*q]}
+var U=40,C=200;function PX(u){return C+u*U}function PY(u){return C-u*U}
+function arrow(x0,y0,x1,y1,cls,hc){var a=Math.atan2(y1-y0,x1-x0),L=11,w=.4,
+ p=[x1,y1,x1-L*Math.cos(a-w),y1-L*Math.sin(a-w),x1-L*Math.cos(a+w),y1-L*Math.sin(a+w)].join(' ');
+ var xe=x1-6*Math.cos(a),ye=y1-6*Math.sin(a);
+ return '<line x1="'+x0+'" y1="'+y0+'" x2="'+xe+'" y2="'+ye+'" class="'+cls+'" stroke-linecap="round"/><polygon points="'+p+'" class="'+hc+'"/>'}
+function poly(pts,cls){return '<polygon points="'+pts.map(function(p){return PX(p[0])+','+PY(p[1])}).join(' ')+'" class="'+cls+'"/>'}
+function draw(svg,kind){var h='',i;
+ for(i=-5;i<=5;i++){h+='<line class="g" x1="'+PX(i)+'" y1="0" x2="'+PX(i)+'" y2="400"/><line class="g" x1="0" y1="'+PY(i)+'" x2="400" y2="'+PY(i)+'"/>';}
+ h+='<line class="ax" x1="0" y1="'+C+'" x2="400" y2="'+C+'"/><line class="ax" x1="'+C+'" y1="0" x2="'+C+'" y2="400"/>';
+ for(i=-4;i<=4;i++)if(i){h+='<text class="tk" x="'+PX(i)+'" y="'+(C+13)+'" text-anchor="middle">'+i+'</text><text class="tk" x="'+(C+5)+'" y="'+(PY(i)+3)+'">'+(kind==='cx'?i+'i':i)+'</text>'}
+ h+='<text class="lb" x="394" y="'+(C-8)+'" text-anchor="end">'+(kind==='cx'?'Re':'x')+'</text><text class="lb" x="'+(C+8)+'" y="16">'+(kind==='cx'?'Im':'y')+'</text>';
+ var sq=[[0,0],[1,0],[1,1],[0,1]];
+ h+=poly(sq,'ghost')+poly(sq.map(function(p){return T(p[0],p[1])}),'sq');
+ var n=T(S.x,S.y),x0=PX(S.x),y0=PY(S.y),x1=PX(n[0]),y1=PY(n[1]);
+ if(S.mode==='rot'&&Math.hypot(S.x,S.y)>.2){var a0=Math.atan2(S.y,S.x),a1=a0+S.th*Math.PI/180,r=34;
+  h+='<path d="M'+(C+r*Math.cos(a0))+' '+(C-r*Math.sin(a0))+' A'+r+' '+r+' 0 0 '+(S.th>0?0:1)+' '+(C+r*Math.cos(a1))+' '+(C-r*Math.sin(a1))+'" fill="none" class="acc" style="stroke-width:1.8"/>';
+  var am=(a0+a1)/2;h+='<text class="lb" x="'+(C+(r+14)*Math.cos(am))+'" y="'+(C-(r+14)*Math.sin(am)+4)+'" text-anchor="middle">θ</text>'}
+ h+=arrow(C,C,x0,y0,'ghost','gf')+arrow(C,C,x1,y1,'acc','accf');
+ var v=kind==='cx'?'z':'v',t0=kind==='cx'?v+' = '+cp(S.x,S.y).replace(/<\/?i>/g,function(m){return m==='<i>'?'':''}).replace(/ ?i$/,'i'):'v = ('+f(S.x)+', '+f(S.y)+')';
+ var t1=kind==='cx'?'z′ = '+cp(n[0],n[1]).replace(/<\/?i>/g,''):'v′ = ('+f(n[0])+', '+f(n[1])+')';
+ h+='<text class="lb" x="'+(x0>290?x0-10:x0+10)+'" y="'+(y0+(S.y>=0?-10:18))+'" text-anchor="'+(x0>290?'end':'start')+'">'+t0+'</text>';
+ h+='<text class="lb" x="'+(x1>290?x1-10:x1+10)+'" y="'+(y1+(n[1]>=0?-10:18)+((Math.abs(x1-x0)<60&&Math.abs(y1-y0)<30)?-16:0))+'" text-anchor="'+(x1>290?'end':'start')+'" style="font-weight:700">'+t1+'</text>';
+ h+='<circle class="hit" data-d="1" cx="'+x0+'" cy="'+y0+'" r="22"/><circle class="h" data-d="1" cx="'+x0+'" cy="'+y0+'" r="7"/>';
+ svg.innerHTML=h}
+function math(){var X=S.x,Y=S.y,n=T(X,Y),r=S.th*Math.PI/180,c=Math.cos(r),s=Math.sin(r),i='<i>',e='</i>',
+ v1=col('<i>x</i>′','<i>y</i>′'),v0=col('<i>x</i>','<i>y</i>'),vn=col(f(X),f(Y)),vr=col(f(n[0]),f(n[1])),A,B,xy,cx,verd,cls='';
+ var zbar='<i class="ov">z</i>',res=cp(n[0],n[1]);
+ if(S.mode==='rot'){
+  xy=[v1+' = '+mx([['cos θ','−sin θ'],['sin θ','cos θ']])+v0,
+   '= '+mx([[f(c),f(-s)],[f(s),f(c)]])+vn+' = '+vr,
+   '<i>x</i>′ = <i>x</i> cos θ − <i>y</i> sin θ = '+f(n[0])+'&emsp;<i>y</i>′ = <i>x</i> sin θ + <i>y</i> cos θ = '+f(n[1])];
+  var R=Math.hypot(X,Y),ph=Math.atan2(Y,X)*180/Math.PI;
+  cx=['<i>z</i>′ = (cos θ + <i>i</i> sin θ)<i>z</i> = e<sup><i>iθ</i></sup><i>z</i>',
+   '= ('+cp(c,s)+')('+cp(X,Y)+')','= '+res,
+   '<i>z</i> = <i>r</i>e<sup><i>iφ</i></sup> ⟹ <i>z</i>′ = <i>r</i>e<sup><i>i</i>(φ+θ)</sup>: <i>r</i> = '+f(R)+', φ = '+f(ph)+'°, φ+θ = '+f(ph+S.th)+'°. In words: multiply the lengths, add the angles.'];
+  cls='cxwin';
+  verd='<h3>Rotation: complex numbers are simpler</h3><ul><li>One multiplication by e<sup><i>iθ</i></sup> does the whole job. The matrix needs a 2×2 grid of cos and sin terms.</li><li>Rotating twice just adds angles: e<sup><i>iα</i></sup>·e<sup><i>iβ</i></sup> = e<sup><i>i</i>(α+β)</sup>. With matrices you must multiply two 2×2 grids.</li><li>Rotation never changes a vector’s length, and the complex form makes that obvious: |e<sup><i>iθ</i></sup>| = 1.</li></ul>'}
+ else{
+  if(S.mode==='shear'){var k=S.k;A=[1,-k/2];B=[0,k/2];
+   xy=[v1+' = '+mx([['1','<i>k</i>'],['0','1']])+v0,'= '+mx([['1',f(k)],['0','1']])+vn+' = '+vr,'<i>x</i>′ = <i>x</i> + <i>ky</i> = '+f(n[0])+'&emsp;<i>y</i>′ = <i>y</i>'];
+   cx=['<i>z</i>′ = <i>z</i> + <i>k</i> Im(<i>z</i>) = (1 − <i>ik</i>/2)<i>z</i> + (<i>ik</i>/2)'+zbar,
+    '= ('+cp(A[0],A[1])+')('+cp(X,Y)+') + ('+cp(B[0],B[1])+')('+cp(X,-Y)+')','= '+res];
+   verd='<h3>Shear: matrices are simpler</h3><ul><li>A shear is a single matrix with one extra entry, <i>k</i>. Reading the effect is easy: <i>x</i>′ = <i>x</i> + <i>ky</i>.</li><li>Multiplying by one complex number can only rotate and scale evenly. A shear can’t be written as one multiplication. It needs <i>z</i> and its mirror image <i class="ov">z</i> (the point flipped across the real axis), so there is no shortcut.</li><li>Matrices also carry over to 3D and higher. Complex numbers are a 2D tool.</li></ul>'}
+  else{var a=S.sx,b=S.sy;A=[(a+b)/2,0];B=[(a-b)/2,0];
+   xy=[v1+' = '+mx([['<i>s</i><sub>x</sub>','0'],['0','<i>s</i><sub>y</sub>']])+v0,'= '+mx([[f(a),'0'],['0',f(b)]])+vn+' = '+vr,'<i>x</i>′ = <i>s</i><sub>x</sub><i>x</i> = '+f(n[0])+'&emsp;<i>y</i>′ = <i>s</i><sub>y</sub><i>y</i> = '+f(n[1])];
+   cx=['<i>z</i>′ = <i>A z</i> + <i>B</i>'+zbar+', <i>A</i> = (<i>s</i><sub>x</sub>+<i>s</i><sub>y</sub>)/2, <i>B</i> = (<i>s</i><sub>x</sub>−<i>s</i><sub>y</sub>)/2',
+    '= '+f(A[0])+'('+cp(X,Y)+') + '+f(B[0])+'('+cp(X,-Y)+')','= '+res];
+   verd='<h3>Uneven stretch: matrices are simpler</h3><ul><li>Scaling each axis separately is a diagonal matrix. You read <i>s</i><sub>x</sub> and <i>s</i><sub>y</sub> straight off it.</li><li>In complex form the two scales get tangled into <i>A</i> and <i>B</i> and the mirror image <i class="ov">z</i> appears again. Only equal scales (<i>s</i><sub>x</sub> = <i>s</i><sub>y</sub>) collapse to a plain multiplication.</li><li>Rule of thumb: rotation and uniform scaling are complex-friendly. Everything else (shear, mirror, uneven stretch) is easier as a matrix.</li></ul>'}
+  cls='xywin'}
+ $('mxy').innerHTML=xy.map(function(l,j){return '<div class="cap">'+CX[j]+'</div><div class="eq'+(j>1?' s':'')+'">'+l+'</div>'}).join('');
+ $('mcx').innerHTML=cx.map(function(l,j){return '<div class="cap">'+CC[j]+'</div><div class="eq'+(j>2?' s':'')+'">'+l+'</div>'}).join('');
+ var vd=$('verdict');vd.className='verdict '+cls;vd.innerHTML=verd}
+function ui(){$('vth').textContent=S.th+'°';$('vk').textContent=f(S.k);$('vsx').textContent=f(S.sx);$('vsy').textContent=f(S.sy);$('vx').textContent=f(S.x);$('vy').textContent=f(S.y);
+ ['th','k','sx','sy','x','y'].forEach(function(id){if(document.activeElement!==$(id))$(id).value=S[id]})}
+function render(){ui();draw($('gxy'),'xy');draw($('gcx'),'cx');math()}
+['th','k','sx','sy','x','y'].forEach(function(id){$(id).addEventListener('input',function(){S[id]=parseFloat(this.value);render()})});
+document.querySelectorAll('#tabsA button').forEach(function(b){b.addEventListener('click',function(){S.mode=b.dataset.m;
+ document.querySelectorAll('#tabsA button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+ document.querySelectorAll('[data-for]').forEach(function(el){el.classList.toggle('hide',el.dataset['for']!==S.mode)});render()})});
+document.querySelectorAll('.quick button').forEach(function(b){b.addEventListener('click',function(){S.th=+b.dataset.a;render()})});
+['gxy','gcx'].forEach(function(id){var sv=$(id),on=false;
+ function mv(ev){var r=sv.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*400,py=(ev.clientY-r.top)/r.height*400;
+  S.x=Math.max(-4.5,Math.min(4.5,Math.round((px-C)/U*10)/10));S.y=Math.max(-4.5,Math.min(4.5,Math.round((C-py)/U*10)/10));render()}
+ sv.addEventListener('pointerdown',function(ev){if(ev.target.dataset.d){on=true;sv.setPointerCapture(ev.pointerId);ev.preventDefault()}});
+ sv.addEventListener('pointermove',function(ev){if(on)mv(ev)});
+ sv.addEventListener('pointerup',function(){on=false});sv.addEventListener('pointercancel',function(){on=false})});
+document.querySelectorAll('[data-for]').forEach(function(el){el.classList.toggle('hide',el.dataset['for']!==S.mode)});
+render();
+})();(function(){
+var S={t:0,b:-2,c:-3,n:4,pairs:[[1.5,1.2],[-1.2,0.8]],re:-2,R:4.5},C=200,U=40,$=function(i){return document.getElementById(i)};
+function f(n){var t=Number(n.toFixed(2));if(t===0)t=0;return(t<0?'−':'')+Math.abs(t)}
+function sg(n){return(n<0?'− ':'+ ')+f(Math.abs(n))}
+function cp(a,b){return f(a)+' '+(Math.round(b*100)<0?'−':'+')+' '+f(Math.abs(b))+'<i>i</i>'}
+function PX(u){return C+u*U}function PY(u){return C-u*U}
+function roots(){var r=[],k=Math.floor(S.n/2),i;for(i=0;i<k;i++){var p=S.pairs[i];r.push([p[0],p[1]],[p[0],-p[1]])}if(S.n%2)r.push([S.re,0]);return r}
+function coefs(rs){var c=[[1,0]];rs.forEach(function(r){var o=c,n=[],k;for(k=0;k<=o.length;k++){var a=k>0?o[k-1]:[0,0],b=k<o.length?o[k]:[0,0];n.push([a[0]-(r[0]*b[0]-r[1]*b[1]),a[1]-(r[0]*b[1]+r[1]*b[0])])}c=n});return c.reverse().reverse()}
+function fp(co,v){var h='',k,n=co.length-1;for(k=n;k>=0;k--){var a=co[k][0],m=Math.abs(a);if(k<n&&m<.005)continue;
+ var t=k===0?f(m):((k>0&&Math.abs(m-1)<.005)?'':f(m))+'<i>'+v+'</i>'+(k>1?'<sup>'+k+'</sup>':'');h+=(h===''?(a<0?'−':''):(a<0?' − ':' + '))+t}return h||'0'}
+function pe(rs,z){var a=[1,0];rs.forEach(function(r){var d=[z[0]-r[0],z[1]-r[1]];a=[a[0]*d[0]-a[1]*d[1],a[0]*d[1]+a[1]*d[0]]});return a}
+function frame(Uu,lab,tick){var h='',i,e=Math.floor(200/Uu);
+ for(i=-e;i<=e;i++){h+='<line class="g" x1="'+(C+i*Uu)+'" y1="0" x2="'+(C+i*Uu)+'" y2="400"/><line class="g" x1="0" y1="'+(C-i*Uu)+'" x2="400" y2="'+(C-i*Uu)+'"/>'}
+ h+='<line class="ax" x1="0" y1="'+C+'" x2="400" y2="'+C+'"/><line class="ax" x1="'+C+'" y1="0" x2="'+C+'" y2="400"/>';
+ if(tick)for(i=-4;i<=4;i++)if(i)h+='<text class="tk" x="'+PX(i)+'" y="'+(C+13)+'" text-anchor="middle">'+i+'</text>'+(tick>1?'<text class="tk" x="'+(C+5)+'" y="'+(PY(i)+3)+'">'+i+'</text>':'');
+ return h+'<text class="lb" x="394" y="'+(C-8)+'" text-anchor="end">'+lab[0]+'</text><text class="lb" x="'+(C+8)+'" y="16">'+lab[1]+'</text>'}
+function graph(fn,yU){var d='',x,y;for(x=-5;x<=5.001;x+=.05){y=fn(x);y=Math.max(-1e4,Math.min(1e4,y));d+=(d?'L':'M')+PX(x).toFixed(1)+' '+(C-y*yU).toFixed(1)}return '<path class="curve" d="'+d+'"/>'}
+function dot(r,cls,id,Uu){Uu=Uu||U;var x=C+r[0]*Uu,y=C-r[1]*Uu;return id?'<circle class="hit" data-d="'+id+'" cx="'+x+'" cy="'+y+'" r="22"/><circle class="h" data-d="'+id+'" cx="'+x+'" cy="'+y+'" r="7"/>':'<circle class="'+cls+'" cx="'+x+'" cy="'+y+'" r="6"/>'}
+function plane(rs,drag,R){var h=frame(U,['Re','Im'],2);if(R!==undefined)h+='<circle class="circ" cx="'+C+'" cy="'+C+'" r="'+R*U+'"/>';
+ var k=Math.floor(S.n/2);rs.forEach(function(r,i){var inn=R!==undefined&&Math.hypot(r[0],r[1])<R;
+  if(drag){var pi=i<2*k?Math.floor(i/2):-1;h+=(i<2*k&&i%2===0)?dot(r,'','p'+pi,U):(i<2*k?dot(r,'rtm'):dot(r,'','r',U))}
+  else h+=dot(r,'rt'+(inn?' in':''))});return h}
+function zAt(svg,h){svg.innerHTML=h}
+var T=[
+{tl:['Real view: the parabola y = x² + bx + c','Complex view: all the roots'],
+ note:'<h3>The roots never vanish; they leave the line</h3><p>Raise c until the parabola lifts off the x‑axis. The two real roots meet, then step off the real axis as a mirror‑image pair a ± bi. A graph on the real line only shows where the curve crosses; the complex plane keeps every root in view.</p>',
+ draw:function(){var b=S.b,c=S.c,D=b*b-4*c,sq=Math.sqrt(Math.abs(D)),rs=D>=0?[[(-b+sq)/2,0],[(-b-sq)/2,0]]:[[-b/2,sq/2],[-b/2,-sq/2]];
+  var L=frame(U,['x','y'],1)+graph(function(x){return x*x+b*x+c},U);if(D>=0)rs.forEach(function(r){L+=dot(r,'rt')});
+  var R=frame(U,['Re','Im'],2);if(D<0)R+='<line class="ghost" x1="'+PX(rs[0][0])+'" y1="'+PY(rs[0][1])+'" x2="'+PX(rs[1][0])+'" y2="'+PY(rs[1][1])+'"/>';rs.forEach(function(r){R+=dot(r,'rt')});
+  var st=Math.abs(D)<.005?'touches the x‑axis once (double root)':D>0?'crosses the x‑axis twice':'never reaches the x‑axis';
+  return{L:L,R:R,ml:['<i>y</i> = <i>x</i>² '+sg(b)+'<i>x</i> '+sg(c),'<i>D</i> = <i>b</i>² − 4<i>c</i> = '+f(D),'The parabola '+st+'.'],
+   mr:['<i>x</i> = (−<i>b</i> ± √<i>D</i>) / 2 = ('+f(-b)+' ± √'+f(D)+') / 2',D<0?'= '+f(-b/2)+' ± '+f(sq/2)+'<i>i</i>':'= '+f((-b+sq)/2)+' or '+f((-b-sq)/2),D<0?'Roots are a conjugate pair: mirror images across the real axis.':'Both roots sit on the real axis.']}}},
+{tl:['Real view: where p(x) crosses the x‑axis','Complex view: all n roots (drag the dots)'],
+ note:'<h3>Always n roots, however few you can see</h3><p>Drag the roots and watch the graph on the left. It may cross the axis n times, or fewer, or not at all, but the complex plane always holds exactly n dots. Roots of a real polynomial come in mirror pairs, so the dots you drag are paired with their conjugates.</p><p>One limit: for degree 5 and up no general formula writes the roots out, so numbers like these are found by computer rather than by an equation.</p>',
+ draw:function(){var rs=roots(),co=coefs(rs),m=0,i,v=[],xs;rs.forEach(function(r){if(Math.abs(r[1])<.05)m++});
+  for(i=-90;i<=90;i++)v.push(Math.abs(pe(rs,[i/20,0])[0]));v.sort(function(a,b){return a-b});var ym=Math.max(2,v[Math.floor(v.length*.8)]*1.5),yU=190/ym;
+  var L=frame(U,['x','p'],1).replace(/<\/g>/,'')+graph(function(x){return pe(rs,[x,0])[0]},yU);rs.forEach(function(r){if(Math.abs(r[1])<.05)L+=dot([r[0],0],'rt',0,U)});
+  var fac=rs.map(function(r){return '(<i>z</i> '+(r[0]<0?'+ ':'− ')+(Math.abs(r[1])<.005?f(Math.abs(r[0])):'('+cp(Math.abs(r[0]),0)+')').replace(/^\(/,'').replace(/\)$/,'')+')'});
+  return{L:L,R:plane(rs,1),ml:['<i>p</i>(<i>x</i>) = '+fp(co,'x'),'Real crossings: '+m+'&emsp;(a graph can show fewer than <i>n</i>)'],
+   mr:['<i>p</i>(<i>z</i>) = '+rs.map(function(r,i){return '(<i>z</i> − r<sub>'+(i+1)+'</sub>)'}).join(''),rs.map(function(r,i){return 'r<sub>'+(i+1)+'</sub> = '+cp(r[0],r[1])}).join('&emsp;'),'Complex roots: <i>n</i> = '+S.n+' (always)']}}},
+{tl:['Complex plane: a circle |z| = R and the roots (drag them)','Path of p(z) as z goes around the circle'],
+ note:'<h3>The picture behind the Fundamental Theorem</h3><p>For a huge circle, p(z) behaves like zⁿ, so its path loops around the origin n times. Shrink the circle to nothing and the path shrinks to the single point p(0), which loops zero times. Going from n loops to none, the path must sweep across the origin, and each sweep is a root where p(z) = 0. That is why a root always exists: the number of loops always equals the number of roots inside the circle. The zoom on the right changes with R so the path stays in view.</p>',
+ draw:function(){var rs=roots(),co=coefs(rs),R=S.R,N=360,pts=[],mx=1e-9,i,tot=0,pa;
+  for(i=0;i<=N;i++){var t=i/N*2*Math.PI,p=pe(rs,[R*Math.cos(t),R*Math.sin(t)]);pts.push(p);mx=Math.max(mx,Math.hypot(p[0],p[1]));var a=Math.atan2(p[1],p[0]);if(i){var d=a-pa;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;tot+=d}pa=a}
+  var W=Math.round(tot/2/Math.PI),ins=rs.filter(function(r){return Math.hypot(r[0],r[1])<R}).length,s=170/mx,
+   d=pts.map(function(p,i){return(i?'L':'M')+(C+p[0]*s).toFixed(1)+' '+(C-p[1]*s).toFixed(1)}).join('');
+  var Rr=frame(U,['Re','Im'],0).replace(/<line class="g"[^>]*>/g,'')+'<path class="curve" d="'+d+'"/><circle class="rtm" cx="'+C+'" cy="'+C+'" r="6"/><text class="lb" x="'+(C+10)+'" y="'+(C+18)+'">0</text>';
+  return{L:plane(rs,1,R),R:Rr,ml:['<i>p</i>(<i>z</i>) = '+fp(co,'z'),'Circle radius <i>R</i> = '+f(R)+' contains '+ins+' of the '+S.n+' roots'],
+   mr:['Winding number of <i>p</i>(<i>z</i>) around 0 = '+W,'Roots inside the circle = '+ins+(W===ins?'&emsp;✓ they match':''),'Large <i>R</i>: <i>p</i>(<i>z</i>) ≈ <i>z</i><sup>'+S.n+'</sup>, so the image loops '+S.n+' times']}}}];
+var CP=[[['Formula','Discriminant','What it means'],['Formula with your numbers','Roots','What it means']],[['Expanded polynomial','Real crossings'],['Factored form','Roots','Count']],[['Polynomial','Circle'],['Winding number','Check','Large circle']]];
+function render(){var d=T[S.t],o=d.draw();$('tl').textContent=d.tl[0];$('tr').textContent=d.tl[1];$('gL').innerHTML=o.L;$('gR').innerHTML=o.R;
+ var mk=function(a,c){return a.map(function(l,i){return '<div class="cap">'+c[i]+'</div><div class="eq'+(i>1?' s':'')+'">'+l+'</div>'}).join('')};$('mL').innerHTML=mk(o.ml,CP[S.t][0]);$('mR').innerHTML=mk(o.mr,CP[S.t][1]);$('note').innerHTML=d.note;
+ $('vb').textContent=f(S.b);$('vc').textContent=f(S.c);$('vn').textContent=S.n;$('vR').textContent=f(S.R);
+ ['b','c','R'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=S[k]})}
+function vis(){document.querySelectorAll('#chB .ctl [data-t]').forEach(function(e){e.classList.toggle('hide',e.dataset.t.split(' ').indexOf(''+S.t)<0)})}
+['b','c','R'].forEach(function(k){$(k).addEventListener('input',function(){stop();S[k]=parseFloat(this.value);render()})});
+[2,3,4,5].forEach(function(n){var b=document.createElement('button');b.textContent=n;b.dataset.n=n;b.setAttribute('aria-pressed',n===S.n);b.onclick=function(){S.n=n;[].forEach.call($('deg').children,function(x){x.setAttribute('aria-pressed',+x.dataset.n===n)});render()};$('deg').appendChild(b)});
+document.querySelectorAll('#tabsB button').forEach(function(b){b.onclick=function(){stop();S.t=+b.dataset.t;document.querySelectorAll('#tabsB button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});vis();render()}});
+var raf=0;function stop(){cancelAnimationFrame(raf);raf=0}
+$('play').onclick=function(){stop();var t0=performance.now();(function st(now){var p=Math.min(1,(now-t0)/6000);S.R=5*(1-p);render();if(p<1)raf=requestAnimationFrame(st)})(t0)};
+['gL','gR'].forEach(function(id){var sv=$(id),on=0;
+ sv.addEventListener('pointerdown',function(e){if(e.target.dataset.d){on=e.target.dataset.d;sv.setPointerCapture(e.pointerId);e.preventDefault()}});
+ sv.addEventListener('pointermove',function(e){if(!on)return;var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400,y=(e.clientY-r.top)/r.height*400,
+  a=Math.max(-4.5,Math.min(4.5,Math.round((x-C)/U*10)/10)),b=Math.max(-4.5,Math.min(4.5,Math.round((C-y)/U*10)/10));
+  if(on==='r')S.re=a;else S.pairs[+on.slice(1)]=[a,b];render()});
+ sv.addEventListener('pointerup',function(){on=0});sv.addEventListener('pointercancel',function(){on=0})});
+S.pairs.push([0.5,2.2]);vis();render();
+})();
+(function(){var bs=document.querySelectorAll('#chaps button');var H={rotation:['rotation','tabsA','rot'],shear:['rotation','tabsA','shear'],stretch:['rotation','tabsA','str'],equations:['equations','tabsB','0'],'always-n':['equations','tabsB','1'],winding:['equations','tabsB','2']};
+function go(){var e=H[location.hash.slice(1)]||H.rotation,c=e[0];
+document.getElementById('chA').classList.toggle('hide',c!=='rotation');document.getElementById('chB').classList.toggle('hide',c!=='equations');
+bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});var sb=document.querySelector('#'+e[1]+' button[data-'+(e[1]==='tabsA'?'m':'t')+'="'+e[2]+'"]');if(sb&&sb.getAttribute('aria-pressed')!=='true')sb.click()}
+bs.forEach(function(b){b.onclick=function(){location.hash=b.dataset.c==='rotation'?'rotation':'equations'}});document.querySelectorAll('#tabsA button,#tabsB button').forEach(function(b){b.addEventListener('click',function(){var k=Object.keys(H).filter(function(k){return H[k][1]===b.parentNode.id&&H[k][2]===(b.dataset.m||b.dataset.t)})[0];if(k&&location.hash!=='#'+k)location.hash=k})});window.addEventListener('hashchange',go);go()})();
+</script></body></html>
